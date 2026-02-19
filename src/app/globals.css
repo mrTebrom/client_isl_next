@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+/* src/styles/hscroll.module.css */
+
+.scroller {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 12px;
+    touch-action: pan-y; /* разрешаем вертикальный, а горизонтальный перехватываем */
+}
+.scroller::-webkit-scrollbar {
+    display: none;
+}
+
+@media print {
+    /* спрятать шапку/футер/навигацию сайта */
+    header,
+    footer,
+    nav,
+    .bottom-nav,
+    .mobile-nav,
+    .print\:hidden,              /* <- если где-то в разметке есть class="print:hidden" */
+    [data-role="site-header"],
+    [data-role="site-footer"] {
+        display: none !important;
+    }
+
+    /* не печатать URL после ссылок */
+    a[href]::after {
+        content: '' !important;
+    }
+
+    /* поля страницы */
+    @page {
+        margin: 12mm;
+    }
+    body {
+        margin: 0;
+    }
+
+    /* аккуратные разрывы таблицы */
+    thead {
+        display: table-header-group;
+    }
+    tfoot {
+        display: table-footer-group;
+    }
+    tr,
+    img {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}

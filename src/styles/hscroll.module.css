@@ -1,0 +1,95 @@
+.scroller {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px; /* чуть места под (вырезанный) скролл */
+    scrollbar-width: none; /* Firefox скрыть скролл */
+}
+.scroller::-webkit-scrollbar {
+    /* WebKit скрыть скролл */
+    display: none;
+}
+
+.item {
+    scroll-snap-align: start;
+}
+
+.fadeWrap {
+    position: relative;
+}
+
+.fadeWrap::before,
+.fadeWrap::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 28px;
+    pointer-events: none;
+    z-index: 2;
+}
+.fadeWrap::before {
+    left: 0;
+    background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0) 90%);
+}
+.fadeWrap::after {
+    right: 0;
+    background: linear-gradient(270deg, #fff 0%, rgba(255, 255, 255, 0) 90%);
+}
+
+.navBtn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    background: white;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.navLeft {
+    left: 6px;
+}
+.navRight {
+    right: 6px;
+}
+
+/* скрываем полосы прокрутки ТОЛЬКО на десктопе */
+.scroller {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    scrollbar-width: none; /* Firefox: скрыть */
+}
+.scroller::-webkit-scrollbar {
+    display: none; /* WebKit: скрыть */
+}
+
+/* ...остальные стили (item, fadeWrap, navBtn и т.д.) без изменений... */
+
+/* Видимый тонкий плоский скролл (прозрачный фон, без кнопок) */
+.scrollbarFlat {
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent; /* ползунок / трек */
+}
+/* WebKit (Chrome/Edge/Safari) */
+.scrollbarFlat::-webkit-scrollbar {
+    height: 1px; /* горизонтальный */
+    width: 1px; /* вертикальный */
+}
+.scrollbarFlat::-webkit-scrollbar-track {
+    background: transparent; /* прозрачный трек */
+}
+.scrollbarFlat::-webkit-scrollbar-thumb {
+    background: transparent; /* ползунок */
+}

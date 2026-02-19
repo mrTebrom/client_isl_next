@@ -1,0 +1,91 @@
+.menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    /* Для плавности */
+    opacity: 0;
+    transition: opacity 280ms ease;
+}
+
+/* Когда смонтировано (но ещё может быть закрыто) — узел видим */
+.menu[data-mounted='true'] {
+    opacity: 1;
+}
+
+/* Фон */
+.menu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 280ms ease;
+    z-index: 0;
+}
+
+/* Панель */
+.menu__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 80vh;
+    background: #fff; /* было #000 */
+    color: #111; /* было #fff */
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border: 1px solid #e5e7eb; /* тонкая рамка как на макете */
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+
+    transform: translateY(100%);
+    transition: transform 340ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: transform;
+    z-index: 1;
+}
+
+/* Активное (открытое) состояние */
+.menu[data-open='true']::before {
+    opacity: 1;
+}
+.menu[data-open='true'] .menu__panel {
+    transform: translateY(0);
+}
+
+/* Снижение анимации у пользователей с reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .menu,
+    .menu::before,
+    .menu__panel {
+        transition: none !important;
+    }
+}
+
+/* =============== DESKTOP: слева, на всю высоту =============== */
+@media (min-width: 1024px) {
+    .menu__panel {
+        /* вместо нижней шторки — левый сайдбар */
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: auto;
+
+        width: 420px; /* ширина панели на десктопе */
+        height: 100vh; /* полная высота */
+        border-top-left-radius: 0; /* скругления только справа */
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+        border-left: none; /* убираем левую рамку, т.к. стык с краем */
+
+        /* анимация: выезд слева */
+        transform: translateX(-100%);
+        transition: transform 340ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .menu[data-open='true'] .menu__panel {
+        transform: translateX(0);
+    }
+}

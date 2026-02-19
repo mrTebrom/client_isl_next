@@ -1,0 +1,138 @@
+.menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 280ms ease;
+}
+.menu[data-open='true'] {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* кликабельный фон */
+.menu__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 280ms ease;
+    z-index: 0;
+    border: 0;
+}
+.menu[data-open='true'] .menu__overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* === ПАНЕЛЬ === */
+/* мобилка: нижняя шторка */
+.menu__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 95vh;
+    background: #fff;
+    color: #111;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    -webkit-overflow-scrolling: touch;
+
+    transform: translateY(100%);
+    transition: transform 340ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: transform;
+    z-index: 1;
+}
+.menu[data-open='true'] .menu__panel {
+    transform: translateY(0);
+}
+
+/* десктоп: СПРАВА, 100% по высоте */
+@media (min-width: 1024px) {
+    .menu__panel {
+        top: 0;
+        bottom: 0;
+        right: 0;
+        left: auto;
+        width: 520px; /* ← ширина панели (можно 480/560 и т.д.) */
+        height: 100vh;
+        /* скругления — только слева */
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+        border-right: none;
+
+        /* выезд СПРАВА */
+        transform: translateX(100%);
+        transition: transform 340ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .menu[data-open='true'] .menu__panel {
+        transform: translateX(0);
+    }
+}
+
+/* «грип» сверху на мобиле */
+.grip {
+    margin: 8px auto 0;
+    height: 6px;
+    width: 48px;
+    border-radius: 999px;
+    background: #d1d5db;
+}
+
+/* === Горизонтальный слайдер для "форма → success" === */
+.slideViewport {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding-bottom: 12px;
+}
+
+.slideTrack {
+    display: flex;
+    width: 200%;
+    transform: translateX(0%); /* форма видна */
+    transition: transform 0.5s ease-in-out;
+}
+
+.slideTrack[data-success='true'] {
+    transform: translateX(-50%); /* success въехал, форма уехала */
+}
+
+.slidePane {
+    width: 50%;
+    min-width: 50%;
+    padding: 0; /* чтобы отступы брались из внутренностей */
+}
+
+/* Зелёная «галочка» с лёгким поп-ин эффектом */
+.successMark {
+    --c: #16a34a; /* зеленый */
+    color: var(--c);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+    animation: popIn 0.35s ease-out both;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
